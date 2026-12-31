@@ -1,5 +1,3 @@
-
-
 name: AI Cartoon Automation
 
 "on":
@@ -30,7 +28,8 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
 
       - name: Generate Short
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * *'
@@ -50,4 +49,3 @@ jobs:
             daily_short.txt
             weekly_story.txt
           if-no-files-found: error
-          
