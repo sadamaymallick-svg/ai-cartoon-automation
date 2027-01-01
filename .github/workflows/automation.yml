@@ -32,11 +32,11 @@ jobs:
           pip install -r requirements.txt
 
       - name: Generate Short
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * *'
+        if:${{github.event_name == 'schedule'}} || github.event.schedule == '0 10 * * *'
         run: python generator.py --kind short
 
       - name: Generate Long Video
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * 0'
+       if:${{github.event_name == 'schedule'}}|| github.event.schedule == '0 10 * * 0'
         run: python generator.py --kind long
 
       - name: Save Videos
